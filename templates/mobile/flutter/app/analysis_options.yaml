@@ -1,0 +1,7 @@
+include: package:flutter_lints/flutter.yaml
+
+# riverpod_lint via the analyzer's new plugin system: the version is declared
+# here (no dev_dependency, no custom_lint). Rules are on by default, visible
+# in `dart analyze` and the IDE.
+plugins:
+  riverpod_lint: ^3.1.4

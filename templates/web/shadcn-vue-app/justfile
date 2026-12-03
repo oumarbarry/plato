@@ -1,0 +1,72 @@
+# Show this help
+default:
+    @just --list --unsorted
+
+# --- Development ---
+
+# Install dependencies
+install:
+    bun install
+
+# Start the dev server
+serve-dev:
+    bun run dev
+
+# Build then run the production server locally
+serve: build
+    bun run start
+
+# Build for production
+build:
+    bun run build
+
+# Run ESLint
+lint:
+    bun run lint
+
+# Run Nuxt typecheck
+typecheck:
+    bun run typecheck
+
+# Run the test suite (vitest)
+test:
+    bun run test
+
+# Format, lint, and typecheck
+check:
+    bun run check
+
+# Seed the first admin user (ADMIN_EMAIL / ADMIN_PASSWORD from .env or inline)
+seed:
+    bun run seed:admin
+
+# --- Database (local Postgres via docker compose + Drizzle) ---
+# Tests do NOT need Postgres (they use embedded pglite); only dev/migrate do.
+
+# Start the local PostgreSQL in Docker
+db-up:
+    docker compose up -d --wait
+
+# Stop the local PostgreSQL container
+db-down:
+    docker compose down
+
+# Tail local PostgreSQL logs
+db-logs:
+    docker compose logs -f
+
+# Push schema changes to the database (dev only)
+db-push:
+    bun run db:push
+
+# Generate a new migration from schema changes
+db-generate:
+    bun run db:generate
+
+# Run pending migrations (drizzle-kit, dev)
+db-migrate:
+    bun run db:migrate
+
+# Open Drizzle Studio
+db-studio:
+    bun run db:studio

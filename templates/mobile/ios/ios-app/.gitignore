@@ -1,0 +1,19 @@
+# Xcode: user state
+xcuserdata/
+*.xcuserstate
+
+# Build
+DerivedData/
+build/
+*.dSYM
+*.dSYM.zip
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# macOS
+.DS_Store
+
+# Tooling agents
+skills-lock.json

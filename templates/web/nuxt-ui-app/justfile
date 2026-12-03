@@ -1,0 +1,80 @@
+# NOTE: no `set dotenv-load` — bun auto-loads .env; loading it here would leak
+# this service's .env into sibling services when driven from a monorepo root.
+
+# Show this help
+default:
+    @just --list --unsorted
+
+# --- Dev infra (postgres + minio, see compose.dev.yaml) ---
+
+# Start dev containers (postgres, minio + bucket init)
+# --wait only on long-running services: the one-shot bucket-init exiting 0
+# makes a bare `up --wait` return 1 (compose quirk).
+dev-up:
+    docker compose -f compose.dev.yaml up -d --wait postgres minio
+    docker compose -f compose.dev.yaml up -d minio-createbuckets
+
+# Stop dev containers (data volumes preserved)
+dev-down:
+    docker compose -f compose.dev.yaml down
+
+# Stop dev containers AND wipe their data volumes
+dev-nuke:
+    docker compose -f compose.dev.yaml down -v
+
+# Tail dev container logs
+dev-logs:
+    docker compose -f compose.dev.yaml logs -f
+
+# --- Development ---
+
+# Install dependencies
+install:
+    bun install
+
+# Start the dev server
+serve-dev:
+    bun run dev
+
+# Build then run the production server locally. Unlike `bun run dev`, Nitro's
+# built entrypoint does NOT auto-load .env — source it explicitly (scoped to
+# this recipe's own shell only, see the no-`set dotenv-load` note up top).
+serve: build
+    set -a && . ./.env && set +a && node .output/server/index.mjs
+
+# Build for production
+build:
+    bun run build
+
+# Run ESLint
+lint:
+    bun run lint
+
+# Run ESLint with auto-fix
+lint-fix:
+    bun run lint --fix
+
+# Run TypeScript type checking
+typecheck:
+    bun run typecheck
+
+# Run tests (non-interactive, no watch mode)
+test:
+    bun run test
+
+# Lint + typecheck + tests
+check: lint typecheck test
+
+# --- Database ---
+
+# Generate database migrations
+db-generate:
+    bun run db:generate
+
+# Run database migrations (drizzle-kit, dev)
+db-migrate:
+    bun run db:migrate
+
+# Push schema straight to the dev DB (no migration files)
+db-push:
+    bun run db:push

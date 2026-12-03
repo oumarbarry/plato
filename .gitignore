@@ -1,0 +1,21 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+
+# nuxt
+.nuxt/
+.output/
+dist/
+
+# flutter / dart
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+
+# ios / android
+Pods/
+.gradle/
+.idea/
+*.iml

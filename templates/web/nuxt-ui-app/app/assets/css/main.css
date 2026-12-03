@@ -1,0 +1,18 @@
+/* Per-project fonts: add a Google Fonts @import (or @font-face) FIRST, then
+   point --font-sans / --font-display at it in @theme below. */
+@import "tailwindcss" theme(static);
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans);
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   Project design tokens — layer ON TOP of @nuxt/ui's --ui-* tokens.
+   Keep brand gradients, shadows, halos here (a premium token layer
+   lives in this one file).
+   ──────────────────────────────────────────────────────────────────────── */
+:root {
+  --ui-container: var(--container-6xl);
+}

@@ -1,0 +1,32 @@
+{
+  // https://nuxt.com/docs/guide/concepts/typescript
+  "files": [],
+
+  "references": [
+    {
+      "path": "./.nuxt/tsconfig.app.json"
+    },
+    {
+      "path": "./.nuxt/tsconfig.server.json"
+    },
+    {
+      "path": "./.nuxt/tsconfig.shared.json"
+    },
+    {
+      "path": "./.nuxt/tsconfig.node.json"
+    }
+  ],
+
+  // Bun resolves tsconfig `paths` but not Nuxt's `~~` alias; map it so `bun run` scripts
+  // (seed, migrate) resolve `~~/server/...` imports. Nuxt manages its own aliases via .nuxt/tsconfig.*.
+  "compilerOptions": {
+    "paths": {
+      "~~/*": ["./*"],
+      "@@/*": ["./*"],
+      "#shared": ["../shared"],
+      "#shared/*": ["../shared/*"],
+      "#server": ["../server"],
+      "#server/*": ["../server/*"]
+    }
+  }
+}

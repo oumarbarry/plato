@@ -1,0 +1,12 @@
+node_modules
+.nuxt
+.output
+.git
+.env
+.env.*
+*.log
+.DS_Store
+.agents
+.claude
+.vscode
+docs
